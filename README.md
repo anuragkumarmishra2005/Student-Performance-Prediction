@@ -1,376 +1,226 @@
-# SparkAI – Student Performance Prediction and Recommendation System
-
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![Flask](https://img.shields.io/badge/Flask-2.3-green.svg)
-![ML](https://img.shields.io/badge/ML-RandomForest-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
-![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
-![Status](https://img.shields.io/badge/Status-Completed-success.svg)
-
-SparkAI is a full-stack AI-powered web application designed to predict student academic performance and provide personalized recommendations. The system leverages Machine Learning techniques to identify at-risk students and assist teachers, students, and administrators with data-driven insights.
-
-This project is developed as a **Final Year Engineering Project** and follows both **academic (IEEE)** and **industry-level** standards.
-
----
-
-## 📸 Screenshots
-
 <div align="center">
-  <img src="screenshots/teacher-dashboard.png" alt="Teacher Dashboard" width="800"/>
-  <p><em>Teacher Dashboard with student performance overview</em></p>
-  
-  <img src="screenshots/student-dashboard.png" alt="Student Dashboard" width="800"/>
-  <p><em>Student Dashboard with personal metrics</em></p>
-  
-  <img src="screenshots/prediction-form.png" alt="Prediction Form" width="800"/>
-  <p><em>AI Performance Prediction Form</em></p>
-  
+
+<img src="static/images/logo.png" alt="SparkAI Logo" width="110" />
+
+# SparkAI — Student Performance Prediction & Recommendation System
+
+**AI-powered academic analytics, early risk detection, interactive dashboards, PDF reporting, and study guidance built with Flask & Scikit-learn.**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.0.0-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.5.2-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Gunicorn](https://img.shields.io/badge/Gunicorn-21.2.0-499848?style=for-the-badge&logo=gunicorn&logoColor=white)](https://gunicorn.org/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](#license)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anuragkumarmishra2005/Student-Performance-Prediction)
+
+[Features](#-key-features) • [Architecture](#-system-architecture) • [ML Pipeline](#-machine-learning--scoring-system) • [Quick Start](#-quick-start) • [Cloud Deployment](#-deployment) • [Demo Credentials](#-demo-credentials)
+
 </div>
 
 ---
 
-## ✨ Key Features
+## ✨ Overview
 
-### 🔐 Role-Based Access Control
+**SparkAI** is a full-stack academic intelligence platform that predicts end-term student scores, classifies performance tiers, flags at-risk learners early, and delivers actionable study recommendations across three role-based portals (**Admin**, **Teacher**, and **Student**).
 
-| Role      | Capabilities                                                                 |
-|-----------|------------------------------------------------------------------------------|
-| **Admin** | • Add/delete users<br>• Upload student data via CSV<br>• Manage all records |
-| **Teacher** | • View analytics dashboard<br>• Identify at-risk students<br>• View prediction history<br>• Download AI reports |
-| **Student** | • View personal dashboard<br>• Receive AI recommendations<br>• Track history<br>• Download PDF reports |
+Even if pre-trained model artifacts are absent, the prediction engine gracefully falls back to a calibrated weighted formula so the web app never breaks in fresh deployments.
 
 ---
 
-### 🤖 AI & Machine Learning
+## 🚀 Key Features
 
-#### Scoring System (100 marks total)
-| Component | Marks | Weight |
-|-----------|-------|--------|
-| 📄 Assignments | 10 | 10% |
-| 📝 Midterm | 20 | 20% |
-| 🧪 Internal Score | 30 | 30% |
-| 🎓 End-term (Predicted) | 40 | 40% |
-
-#### Performance Categories
-| Category | Score Range | Risk Level |
-|----------|-------------|------------|
-| 🟢 **Excellent** | 80-100 | Low Risk |
-| 🔵 **Good** | 70-79 | Low Risk |
-| 🟡 **Average** | 60-69 | Medium Risk |
-| 🔴 **Needs Improvement** | Below 60 | High Risk |
-
-#### Risk Classification
-- **High Risk**: Total score < 60 OR Attendance < 60%
-- **Medium Risk**: Total score < 70 OR Attendance < 75%
-- **Low Risk**: All other cases
-
----
-
-### 📊 Dashboards & Analytics
-
-#### 👨‍🏫 Teacher Dashboard
-- Class overview statistics
-- Student list with detailed scores (A/10, M/20, I/30, E/40)
-- Risk level indicators with color coding
-- Performance distribution charts
-- Advanced filtering and sorting
-- CSV export functionality
-
-#### 👨‍🎓 Student Dashboard
-- Personal metrics dashboard
-- Score breakdown with progress bars
-- AI performance insights
-- Personalized recommendations
-- Recent prediction history
-- PDF report download
-
-#### 📈 Prediction History
-- Timeline view of all predictions
-- Detailed score breakdowns
-- Performance trend analysis
-- Category distribution charts
-- Export to CSV
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🤖 AI Performance Predictor</h3>
+      <ul>
+        <li>Predicts <b>End-term score (0–40)</b> and overall performance tier using Random Forest models.</li>
+        <li>Engineered features include score ratios, study efficiency, and attendance-study interaction.</li>
+        <li>Includes instant prediction access at <code>/predict</code> without requiring login.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📊 Role-Based Dashboards</h3>
+      <ul>
+        <li><b>Admin:</b> Manage users, bulk-import students via CSV, and inspect database records.</li>
+        <li><b>Teacher:</b> Class analytics, risk indicators, Chart.js distributions, and CSV exports.</li>
+        <li><b>Student:</b> Personal score breakdown, AI recommendations, history timeline, and PDF reports.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>💬 Academic AI Chatbot</h3>
+      <ul>
+        <li>Interactive study assistant at <code>/chatbot</code> for attendance, GPA, and exam planning tips.</li>
+        <li>Quick-action prompts, conversation tracking, and chat export support.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📄 Automated PDF Reports</h3>
+      <ul>
+        <li>One-click student progress report generation powered by <b>ReportLab</b>.</li>
+        <li>Includes student profile, 100-mark score breakdown, risk tier, and personalized next steps.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-### 💬 AI Chatbot Assistant
+## 🧭 System Architecture
 
-Intelligent academic assistant that provides guidance on:
-- 📅 Attendance improvement strategies
-- 📚 Study planning and time management
-- ✍️ Exam preparation techniques
-- 📊 GPA enhancement tips
-- ⚠️ Risk level analysis
-- 🎯 Personalized recommendations
-
-**Features:**
-- Quick action buttons for common queries
-- Conversation history tracking
-- Export chat functionality
-- Real-time typing indicators
-- Clean, modern chat interface
+```mermaid
+flowchart LR
+    U[Browser / Client] --> F[Flask 3.0 + Gunicorn]
+    F --> AUTH[Role-Based Auth<br/>Admin · Teacher · Student]
+    F --> ML[ML Prediction Engine<br/>RandomForest + Fallback]
+    F --> CHAT[Academic AI Chatbot]
+    F --> PDF[ReportLab PDF Generator]
+    AUTH --> DB[(SQLite<br/>student_system.db)]
+    ML --> DB
+    ML --> ART[(ml_model/*.joblib)]
+```
 
 ---
 
-### 📄 PDF Report Generation
+## 🧠 Machine Learning & Scoring System
 
-AI-generated comprehensive student progress report including:
-- Student information and profile
-- Academic metrics with score breakdown
-- AI-predicted performance category
-- Risk level analysis
-- Personalized recommendations
-- Total score calculation
-- Performance trends
+### 100-Mark Assessment Breakdown
+
+| Component | Max Marks | Weight | Source |
+| :--- | :---: | :---: | :--- |
+| 📄 Assignments | 10 | 10% | Input |
+| 📝 Midterm | 20 | 20% | Input |
+| 🧪 Internal Score | 30 | 30% | Input |
+| 🎓 End-term | 40 | 40% | **ML Predicted** |
+
+### Performance & Risk Classification
+
+| Category | Total Score (100) | Risk Level | Trigger Rules |
+| :--- | :---: | :---: | :--- |
+| 🟢 **Excellent** | 80 – 100 | Low Risk | High scores & attendance |
+| 🔵 **Good** | 70 – 79 | Low Risk | Solid overall standing |
+| 🟡 **Average** | 60 – 69 | Medium Risk | Total score `< 70` or Attendance `< 75%` |
+| 🔴 **Needs Improvement** | `< 60` | High Risk | Total score `< 60` or Attendance `< 60%` |
+
+> **Resilient Fallback:** When trained `.joblib` artifacts are unavailable, SparkAI computes `Predicted End-term = (Academic Scores × 70%) + (Attendance × 30%)`, where `Academic Scores = Assignments + Midterm + Internal` (max 60 marks).
 
 ---
 
-### 📂 CSV Bulk Upload
+## ⚡ Quick Start
 
-Admin can upload multiple students via CSV with automatic login credential generation:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/anuragkumarmishra2005/Student-Performance-Prediction.git
+cd Student-Performance-Prediction
+```
+
+### 2. Create a virtual environment & install dependencies
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 3. Train ML models & start the server
+
+```bash
+python model_train.py
+gunicorn app:app --bind 0.0.0.0:5000
+```
+
+*(For local development, you can also run `python app.py` or `python start_app.py`.)*
+
+Open **http://127.0.0.1:5000** in your browser. To seed sample student records for testing, visit **`http://127.0.0.1:5000/add-sample-data`**.
+
+---
+
+## ☁️ Deployment
+
+### Option A: One-Click Deploy on Render
+This repository includes a pre-configured [`render.yaml`](render.yaml) Blueprint that installs dependencies, runs `model_train.py`, generates a secure `SECRET_KEY`, and launches **Gunicorn**.
+
+Click the **Deploy to Render** button at the top of this README, or connect `anuragkumarmishra2005/Student-Performance-Prediction` as a new Blueprint in your Render dashboard.
+
+### Option B: Docker
+
+```bash
+docker build -t sparkai-app .
+docker run -p 5000:5000 -e SECRET_KEY=change-me sparkai-app
+```
+
+---
+
+## 🔑 Demo Credentials
+
+| Role | Username | Password | Notes |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin` | `admin123` | Auto-created on startup |
+| **Teacher** | `teacher` | `teacher123` | Auto-created on startup |
+| **Student** | `student101` | `student123` | Available after visiting `/add-sample-data` (`student101`–`student110`) |
+
+---
+
+<details>
+<summary><b>🗂️ Project Structure & Database Schema</b> (click to expand)</summary>
+
+### Project Structure
+
+```text
+Student-Performance-Prediction/
+├── app.py                  # Main Flask application & routes
+├── model_train.py          # Random Forest training & feature engineering
+├── database_setup.py       # Standalone SQLite initialization script
+├── start_app.py            # Interactive startup launcher
+├── student_data.csv        # Sample training & bulk-import dataset
+├── requirements.txt        # Pinned Python dependencies
+├── Procfile                # WSGI process command for PaaS hosting
+├── render.yaml             # Render Blueprint deployment config
+├── Dockerfile              # Production container image (Gunicorn)
+├── ml_model/               # Serialized Scikit-learn model artifacts
+├── database/               # SQLite database storage
+├── templates/              # Jinja2 HTML templates (13 views)
+└── static/                 # CSS, images, and Lottie animations
+```
+
+### Database Tables (`database/student_system.db`)
+
+- **`users`**: `id`, `username`, `password` (Werkzeug hash), `role` (`admin` / `teacher` / `student`), `roll_no`
+- **`students`**: `roll_no`, `name`, `attendance`, `assignments_score`, `midterm_score`, `internal_score`, `final_score`, `study_hours`, `performance`
+- **`prediction_history`**: `id`, `roll_no`, `assignments_score`, `midterm_score`, `internal_score`, `predicted_endterm`, `total_score`, `predicted_label`, `date_time`
+
+### CSV Bulk Upload Format
 
 ```csv
 roll_no,name,attendance,assignments_score,midterm_score,internal_score,final_score,study_hours,performance
 101,John Doe,85,9,17,25,32,3,Good
 102,Jane Smith,92,9,18,28,36,3,Excellent
+```
 
-🧠 Machine Learning Architecture
-Models Used
-Model Type	Purpose	Output
-Regression	End-term prediction	0-40 marks
-Classification	Performance category	Excellent/Good/Average/Poor
-Algorithms
-Random Forest Regressor
+</details>
 
-Random Forest Classifier
+---
 
-Gradient Boosting (optional)
+## 🤝 Contributing & License
 
-Ensemble methods
+Contributions, issues, and feature requests are welcome!
 
-Feature Engineering
-Attendance percentage
+- **Maintainer:** [@anuragkumarmishra2005](https://github.com/anuragkumarmishra2005)
+- **Original Project Credits:** Built from the SparkAI Final Year Engineering Project (Rakesh G, K.R. Mangalam University) using Flask, Scikit-learn, Tailwind CSS, Chart.js, and ReportLab.
 
-Assignments score (0-10)
+### License
 
-Midterm score (0-20)
+Distributed under the **MIT License**. See the original license terms below:
 
-Internal score (0-30)
+<details>
+<summary>View MIT License</summary>
 
-Study hours per day
-
-Interaction features
-
-Academic score ratios
-
-Fallback Formula
-When ML models are unavailable, the system uses:
-
-text
-Predicted End-term = (Academic Scores × 70%) + (Attendance × 30%)
-Where Academic Scores = Assignments + Midterm + Internal (max 60 marks)
-
-🗂 Project Structure
-text
-SparkAI-Student-Performance-Prediction/
-│
-├── 📄 app.py                          # Main Flask application
-├── 📄 model_train.py                  # ML model training
-├── 📄 database_setup.py                # Database initialization
-├── 📄 requirements.txt                 # Python dependencies
-├── 📄 student_data.csv                 # Sample dataset
-├── 📄 .gitignore                       # Git ignore rules
-├── 📄 README.md                         # Documentation
-│
-├── 📁 ml_model/                         # Trained ML models
-│   ├── endterm_predictor_40.joblib
-│   ├── performance_classifier.joblib
-│   ├── label_encoder.joblib
-│   ├── scaler.joblib
-│   └── feature_columns.joblib
-│
-├── 📁 database/                          # SQLite database
-│   └── student_system.db
-│
-├── 📁 templates/                         # HTML templates
-│   ├── base.html
-│   ├── index.html
-│   ├── login.html
-│   ├── predict.html
-│   ├── result.html
-│   ├── teacher_dashboard.html
-│   ├── student_dashboard.html
-│   ├── admin_dashboard.html
-│   ├── prediction_history.html
-│   ├── student_history.html
-│   ├── chatbot.html
-│   └── student_profile.html
-│
-├── 📁 static/                            # Static assets
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-└── 📁 screenshots/                        # Project screenshots
-    ├── teacher-dashboard.png
-    ├── student-dashboard.png
-    ├── prediction-form.png
-    └── chatbot.png
-🚀 Installation & Setup
-Prerequisites
-Python 3.8 or higher
-
-pip package manager
-
-SQLite3
-
-Git
-
-Step-by-Step Installation
-Clone the repository
-
-bash
-git clone https://github.com/yourusername/SparkAI-Student-Performance-Prediction.git
-cd SparkAI-Student-Performance-Prediction
-Create virtual environment
-
-bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# Linux/Mac
-python3 -m venv venv
-source venv/bin/activate
-Install dependencies
-
-bash
-pip install -r requirements.txt
-Set up database
-
-bash
-python database_setup.py
-Train ML models (optional)
-
-bash
-python model_train.py
-Note: The app includes a fallback formula, so training is optional. The system works perfectly even without trained models.
-
-Run the application
-
-bash
-python app.py
-Access the application
-
-text
-http://localhost:5000
-🔑 Default Login Credentials
-Role	Username	Password	Description
-Admin	admin	admin123	Full system access
-Teacher	teacher	teacher123	View analytics and student data
-Student	student101	student123	Personal dashboard access
-Tip: After starting the app, visit /add-sample-data to populate the database with 100+ sample students for testing.
-
-📊 Database Schema
-Users Table
-sql
-CREATE TABLE users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT UNIQUE,
-    password TEXT,
-    role TEXT CHECK(role IN ('admin', 'teacher', 'student')),
-    roll_no INTEGER
-);
-Students Table
-sql
-CREATE TABLE students (
-    roll_no INTEGER PRIMARY KEY,
-    name TEXT,
-    attendance REAL,
-    assignments_score REAL,
-    midterm_score REAL,
-    internal_score REAL,
-    final_score REAL,
-    study_hours REAL,
-    performance TEXT
-);
-Prediction History Table
-sql
-CREATE TABLE prediction_history (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    roll_no INTEGER,
-    assignments_score REAL,
-    midterm_score REAL,
-    internal_score REAL,
-    predicted_endterm REAL,
-    total_score REAL,
-    predicted_label TEXT,
-    date_time TEXT,
-    FOREIGN KEY (roll_no) REFERENCES students(roll_no)
-);
-🧪 Model Performance Metrics
-Regression Model (End-term Predictor)
-Metric	Value
-R² Score	0.85-0.92
-RMSE	±3-4 marks
-MAE	±2-3 marks
-Classification Model (Performance Category)
-Metric	Value
-Accuracy	88-94%
-Precision	0.87-0.93
-Recall	0.86-0.92
-F1-Score	0.86-0.92
-🎯 Use Cases
-Early Intervention - Identify at-risk students before they fail
-
-Personalized Learning - Tailored recommendations for each student
-
-Data-Driven Decisions - Help teachers make informed decisions
-
-Progress Tracking - Monitor student improvement over time
-
-Administrative Planning - Generate reports for stakeholders
-
-Student Self-Assessment - Students can track their own progress
-
-🔮 Future Enhancements
-Deep Learning Models - LSTM for time-series prediction
-
-LLM Integration - Advanced chatbot with GPT capabilities
-
-Real-time Analytics - WebSocket-based live updates
-
-Cloud Deployment - AWS/Azure/GCP hosting
-
-Mobile App - React Native or Flutter app
-
-Multi-language Support - Hindi, regional languages
-
-LMS Integration - Moodle, Canvas plugins
-
-Advanced Visualizations - Interactive charts with D3.js
-
-Email Notifications - Automated alerts for at-risk students
-
-WhatsApp Bot - Chatbot integration with WhatsApp
-
-👨‍🎓 Author
-RAKESH G
-
-🎓 Engineering Student, KRMU (K.R. Mangalam University)
-
-🤖 AI / Machine Learning Minor Project
-
-📧 Email: 2401201064@krmu.edu.in
-
-🔗 LinkedIn: linkedin.com/in/rakesh-g
-
-🐱 GitHub: github.com/rakeshg
-
-📄 License
-This project is developed for educational purposes as part of a Final Year Engineering Project.
-
-text
+```text
 MIT License
 
 Copyright (c) 2026 RAKESH G
@@ -392,35 +242,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-🙏 Acknowledgements
-K.R. Mangalam University - Project guidance and support
+```
 
-Scikit-learn - Machine learning library
-
-Flask Community - Web framework
-
-Tailwind CSS - UI components
-
-Font Awesome - Icons
-
-Chart.js - Data visualization
-
-ReportLab - PDF generation
-
-🤝 Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-Fork the repository
-
-Create your feature branch (git checkout -b feature/AmazingFeature)
-
-Commit your changes (git commit -m 'Add some AmazingFeature')
-
-Push to the branch (git push origin feature/AmazingFeature)
-
-Open a Pull Request
-
-⭐ Show Your Support
-If you find this project useful, please consider giving it a star on GitHub! ⭐
-
-<div align="center"> <sub>Built with ❤️ for better education outcomes | Final Year Engineering Project 2026</sub> <br> <sub>📍 K.R. Mangalam University | 📅 February 2026</sub> </div> ```
+</details>

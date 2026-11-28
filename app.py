@@ -101,7 +101,7 @@ def init_db_and_admin():
 
     if not admin:
         conn.execute("""
-            INSERT INTO users (username, password, role)
+            INSERT OR IGNORE INTO users (username, password, role)
             VALUES (?, ?, ?)
         """, (
             "admin",
@@ -116,7 +116,7 @@ def init_db_and_admin():
 
     if not teacher:
         conn.execute("""
-            INSERT INTO users (username, password, role)
+            INSERT OR IGNORE INTO users (username, password, role)
             VALUES (?, ?, ?)
         """, (
             "teacher",
@@ -126,6 +126,10 @@ def init_db_and_admin():
 
     conn.commit()
     conn.close()
+
+
+# Ensure database tables and default accounts exist when served via Gunicorn/WSGI
+init_db_and_admin()
 
 # -------------------- DATABASE MIGRATION ROUTE --------------------
 @app.route("/migrate-db")
